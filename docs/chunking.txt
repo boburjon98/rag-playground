@@ -1,0 +1,3 @@
+Chunking splits long documents into smaller pieces.
+Overlap between chunks helps keep sentences from being cut awkwardly.
+For demos, fixed character windows are fine. For real systems, use structure-aware splits.

@@ -1,0 +1,3 @@
+Retrieval-augmented generation (RAG) combines search with a language model.
+You first find relevant text chunks, then pass them to the model as context.
+This keeps answers closer to your documents and reduces guessing.
