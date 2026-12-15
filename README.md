@@ -1,21 +1,50 @@
 # rag-playground
 
-Tiny retrieval example. No vector DB, no API keys.
+Minimal **retrieve → stuff context → answer** loop. No vector DB, no framework — just enough to see the RAG shape clearly.
 
-1. Drop a few `.txt` files into `docs/`
-2. Run `python rag.py "your question"`
-3. It ranks chunks by simple TF overlap and prints the top ones
+```text
+docs/*.txt  →  chunk + TF overlap rank  →  top context  →  optional LLM answer
+```
 
-Not a real production RAG stack — just enough to see the retrieve → stuff context → answer shape.
+## Features
 
-## Setup
+- Drop plain `.txt` files into `docs/`
+- Rank chunks by term-frequency overlap
+- Print top passages for any question
+- Optional OpenAI-compatible answer when `OPENAI_API_KEY` is set
+
+## Quick start
 
 ```bash
 python -m venv .venv
 # Windows
 .\.venv\Scripts\activate
+# macOS / Linux
+# source .venv/bin/activate
+
 pip install -r requirements.txt
 python rag.py "what is this repo about?"
 ```
 
-`answer` mode needs `OPENAI_API_KEY` if you want a model reply. Without it, only retrieved chunks are shown.
+With a key:
+
+```bash
+set OPENAI_API_KEY=sk-...   # Windows
+python rag.py "summarize the docs" --answer
+```
+
+## Layout
+
+| Path | Role |
+|------|------|
+| `rag.py` | CLI: retrieve (+ optional answer) |
+| `docs/` | Source text corpus |
+| `requirements.txt` | Optional LLM client deps |
+
+## Notes
+
+Learning / portfolio demo — not a production RAG stack (no embeddings store, no eval harness).
+
+## License
+
+MIT
